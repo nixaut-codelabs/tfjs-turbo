@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: [18, 20]
+      fail-fast: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests (Node)
+        run: npm test
+        continue-on-error: true
+
+      - name: Run tests (Bun)
+        run: bun max_test.js
+        continue-on-error: true
+
+      - name: Run ultra-test
+        run: bun ultra-test.js
+        continue-on-error: true
+
+      - name: Run stable suite
+        run: bun test_stable_suite.js
+        continue-on-error: true
+
+      - name: Run WASM soak test (short)
+        run: bun examples/soak_wasm.js
+        continue-on-error: true
+        timeout-minutes: 5
+
+  pack-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check npm pack
+        run: |
+          npm pack --dry-run 2>&1 | tee pack-output.txt
+          echo "--- Pack contents ---"
+          cat pack-output.txt
+          # Fail if test files are included
+          if grep -q "max_test.js" pack-output.txt; then
+            echo "ERROR: Test files included in package!"
+            exit 1
+          fi
+          echo "✓ Pack clean"

@@ -1,0 +1,34 @@
+# Test files (not needed in npm package)
+max_test.js
+max_test.ts
+ultra-test.js
+test_memory.js
+test_new_features.js
+test_p1.js
+test_*.js
+tsconfig.json
+bun.lock
+
+# Test artifacts
+max_test_model/
+ts_max_test_model/
+test_model/
+test_resume_model_phase1/
+.tfjs-turbo-*-profile/
+
+# Documentation (dev only)
+docs/
+STABLE_CRITERIA.md
+RELEASE_PLAN.md
+.github/
+
+# Dev files
+.gitignore
+.git/
+.idea/
+.vscode/
+
+# Misc
+*.log
+*.zip
+*.tgz

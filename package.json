@@ -1,0 +1,66 @@
+{
+    "name": "tfjs-turbo",
+    "version": "2.0.0",
+    "description": "High-performance TensorFlow.js bridge for Node.js and Bun via WebGPU/WebGL/WASM",
+    "type": "module",
+    "main": "./src/index.js",
+    "types": "./src/types.d.ts",
+    "exports": {
+        ".": {
+            "import": "./src/index.js",
+            "types": "./src/types.d.ts"
+        }
+    },
+    "files": [
+        "src",
+        "examples",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md"
+    ],
+    "scripts": {
+        "test": "node max_test.js",
+        "test:bun": "bun max_test.js",
+        "test:ts": "bun max_test.ts",
+        "test:ultra": "bun ultra-test.js",
+        "test:memory": "bun test_memory.js",
+        "test:examples": "bun examples/run_all.js",
+        "test:all": "bun max_test.js && bun ultra-test.js && bun test_memory.js && bun examples/run_all.js"
+    },
+    "engines": {
+        "node": ">=18.0.0",
+        "bun": ">=1.0.0"
+    },
+    "keywords": [
+        "tensorflow",
+        "tfjs",
+        "tensorflow.js",
+        "webgpu",
+        "webgl",
+        "wasm",
+        "gpu",
+        "machine-learning",
+        "deep-learning",
+        "neural-network",
+        "ai",
+        "ml",
+        "bun",
+        "puppeteer",
+        "training",
+        "inference"
+    ],
+    "author": "",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nixaut-codelabs/tfjs-turbo.git"
+    },
+    "homepage": "https://github.com/nixaut-codelabs/tfjs-turbo#readme",
+    "bugs": {
+        "url": "https://github.com/nixaut-codelabs/tfjs-turbo/issues"
+    },
+    "dependencies": {
+        "chalk": "^5.4.1",
+        "puppeteer": "^23.11.1"
+    }
+}

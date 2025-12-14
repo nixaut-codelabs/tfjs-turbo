@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+bun.lock
+
+# Test artifacts
+max_test_model/
+ts_max_test_model/
+test_model/
+.tfjs-turbo-*-profile/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Build
+dist/
+*.tgz
+*.zip
