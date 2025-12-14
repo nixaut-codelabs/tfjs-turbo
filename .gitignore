@@ -1,28 +1,52 @@
 # Dependencies
 node_modules/
 bun.lock
+package-lock.json
 
-# Test artifacts
+# Test artifacts - models created during testing
 max_test_model/
 ts_max_test_model/
 test_model/
+example-*-model/
+test_resume_model*/
+
+# Profile directories (Chrome user data for IndexedDB persistence)
 .tfjs-turbo-*-profile/
+.checkpoint-test-profile/
+.example-checkpoint-profile/
+*-profile/
+
+# Temp files created by tests
+_temp_*.js
+.checkpoint-test-state.json
 
 # IDE
 .idea/
 .vscode/
 *.swp
 *.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Build
+# Build / Package
 dist/
 *.tgz
 *.zip
+
+# TypeScript
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local

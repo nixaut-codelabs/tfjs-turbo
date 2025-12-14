@@ -8,13 +8,24 @@ test_p1.js
 test_*.js
 tsconfig.json
 bun.lock
+package-lock.json
 
 # Test artifacts
 max_test_model/
 ts_max_test_model/
 test_model/
-test_resume_model_phase1/
+test_resume_model*/
+example-*-model/
+
+# Profile directories
 .tfjs-turbo-*-profile/
+.checkpoint-test-profile/
+.example-checkpoint-profile/
+*-profile/
+
+# Temp files
+_temp_*.js
+.checkpoint-test-state.json
 
 # Documentation (dev only)
 docs/
@@ -32,3 +43,4 @@ RELEASE_PLAN.md
 *.log
 *.zip
 *.tgz
+*.tsbuildinfo
